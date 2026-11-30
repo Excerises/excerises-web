@@ -33,75 +33,15 @@ import type {
   ExerciseEquipment,
   ExerciseTarget,
 } from "@/types/api";
-
-const bodyParts: ExerciseBodyPart[] = [
-  "waist",
-  "shoulders",
-  "upper legs",
-  "upper arms",
-  "lower arms",
-  "lower legs",
-  "back",
-  "chest",
-  "neck",
-  "cardio",
-];
-
-const equipments: ExerciseEquipment[] = [
-  "assisted",
-  "barbell",
-  "rope",
-  "body weight",
-  "medicine ball",
-  "cable",
-  "leverage machine",
-  "assisted (towel)",
-  "stability ball",
-  "dumbbell",
-  "ez barbell",
-  "kettlebell",
-  "body weight (with resistance band)",
-  "olympic barbell",
-  "weighted",
-  "bosu ball",
-  "sled machine",
-  "smith machine",
-  "wheel roller",
-  "trap bar",
-  "band",
-];
-
-const targets: ExerciseTarget[] = [
-  "abs",
-  "delts",
-  "glutes",
-  "quads",
-  "forearms",
-  "biceps",
-  "calves",
-  "triceps",
-  "hamstrings",
-  "upper back",
-  "pectorals",
-  "lats",
-  "adductors",
-  "traps",
-  "serratus anterior",
-  "levator scapulae",
-  "spine",
-  "cardiovascular system",
-  "abductors",
-];
-
-const categories: ExerciseCategory[] = [
-  "strength",
-  "cardio",
-  "balance",
-  "rehabilitation",
-  "mobility",
-  "plyometrics",
-  "stretching",
-];
+import {
+  bodyParts,
+  categories,
+  categoriesByBodyPart,
+  equipments,
+  equipmentsByBodyPart,
+  targets,
+  targetsByBodyPart,
+} from "@/constant/exercise";
 
 function capitalize(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -159,6 +99,17 @@ export default function RecommendExercisesPage() {
     );
   }
 
+  const bodyPart = form.watch("bodyPart");
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  useEffect(() => {
+    form.setValues({
+      category: "",
+      equipment: "",
+      target: "",
+    });
+  }, [bodyPart]);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3">
@@ -180,19 +131,22 @@ export default function RecommendExercisesPage() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormControl
               control={form.control}
-              name="target"
-              label="Target Muscle"
+              name="bodyPart"
+              label="Body Part"
               required
               render={({ field, fieldState }) => (
                 <Select
                   value={field.value}
                   onValueChange={(v) => field.onChange(v ?? "")}
                 >
-                  <SelectTrigger className="w-full" aria-invalid={fieldState.invalid}>
-                    <SelectValue placeholder="Select target" />
+                  <SelectTrigger
+                    className="w-full"
+                    aria-invalid={fieldState.invalid}
+                  >
+                    <SelectValue placeholder="Select body part" />
                   </SelectTrigger>
                   <SelectContent>
-                    {targets.map((v) => (
+                    {bodyParts.map((v) => (
                       <SelectItem key={v} value={v}>
                         {capitalize(v)}
                       </SelectItem>
@@ -201,23 +155,29 @@ export default function RecommendExercisesPage() {
                 </Select>
               )}
             />
-
             <div className="grid gap-4 sm:grid-cols-2">
               <FormControl
                 control={form.control}
-                name="bodyPart"
-                label="Body Part"
+                name="target"
+                label="Target Muscle"
                 required
                 render={({ field, fieldState }) => (
                   <Select
                     value={field.value}
                     onValueChange={(v) => field.onChange(v ?? "")}
+                    disabled={!bodyPart}
                   >
-                    <SelectTrigger className="w-full" aria-invalid={fieldState.invalid}>
-                      <SelectValue placeholder="Select body part" />
+                    <SelectTrigger
+                      className="w-full"
+                      aria-invalid={fieldState.invalid}
+                    >
+                      <SelectValue placeholder="Select target" />
                     </SelectTrigger>
                     <SelectContent>
-                      {bodyParts.map((v) => (
+                      {(bodyPart
+                        ? targetsByBodyPart[bodyPart as ExerciseBodyPart]
+                        : targets
+                      ).map((v) => (
                         <SelectItem key={v} value={v}>
                           {capitalize(v)}
                         </SelectItem>
@@ -235,12 +195,19 @@ export default function RecommendExercisesPage() {
                   <Select
                     value={field.value}
                     onValueChange={(v) => field.onChange(v ?? "")}
+                    disabled={!bodyPart}
                   >
-                    <SelectTrigger className="w-full" aria-invalid={fieldState.invalid}>
+                    <SelectTrigger
+                      className="w-full"
+                      aria-invalid={fieldState.invalid}
+                    >
                       <SelectValue placeholder="Select equipment" />
                     </SelectTrigger>
                     <SelectContent>
-                      {equipments.map((v) => (
+                      {(bodyPart
+                        ? equipmentsByBodyPart[bodyPart as ExerciseBodyPart]
+                        : equipments
+                      ).map((v) => (
                         <SelectItem key={v} value={v}>
                           {capitalize(v)}
                         </SelectItem>
@@ -260,12 +227,19 @@ export default function RecommendExercisesPage() {
                 <Select
                   value={field.value}
                   onValueChange={(v) => field.onChange(v ?? "")}
+                  disabled={!bodyPart}
                 >
-                  <SelectTrigger className="w-full" aria-invalid={fieldState.invalid}>
+                  <SelectTrigger
+                    className="w-full"
+                    aria-invalid={fieldState.invalid}
+                  >
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
-                    {categories.map((v) => (
+                    {(bodyPart
+                      ? categoriesByBodyPart[bodyPart as ExerciseBodyPart]
+                      : categories
+                    ).map((v) => (
                       <SelectItem key={v} value={v}>
                         {capitalize(v)}
                       </SelectItem>
