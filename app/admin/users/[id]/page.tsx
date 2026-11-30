@@ -28,12 +28,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DataTable from "@/components/ui/table/data-table";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -59,6 +54,7 @@ import {
   UserRoundX,
   XIcon,
   Bell,
+  AwardIcon,
 } from "lucide-react";
 import { SendNotificationDialog } from "@/components/admin/users/send-notification-dialog";
 
@@ -183,9 +179,7 @@ export default function UserDetailPage() {
             }
           />
           <DropdownMenuContent className="w-auto">
-            <DropdownMenuItem
-              onClick={() => openDetail(info.row.original)}
-            >
+            <DropdownMenuItem onClick={() => openDetail(info.row.original)}>
               Detail
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -317,6 +311,9 @@ export default function UserDetailPage() {
                     {isAdmin ? <ShieldCheck className="size-3" /> : null}
                     {user.role.toUpperCase()}
                   </Badge>
+                  <Badge>
+                    {(user.profile.fitness_level || "BEGINNER").toUpperCase()}
+                  </Badge>
                 </div>
                 <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <Mail className="size-3.5 shrink-0" />
@@ -371,7 +368,10 @@ export default function UserDetailPage() {
             <TabsTrigger value="detail">Detail</TabsTrigger>
             <TabsTrigger value="workout-history">
               Workout history
-              <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-[11px]">
+              <Badge
+                variant="secondary"
+                className="ml-1 h-5 px-1.5 text-[11px]"
+              >
                 {workoutHistory.length}
               </Badge>
             </TabsTrigger>
@@ -399,6 +399,15 @@ export default function UserDetailPage() {
                       icon: ShieldCheck,
                       label: "Role",
                       value: user.role.toUpperCase(),
+                      mono: false,
+                      badge: true,
+                    },
+                    {
+                      icon: AwardIcon,
+                      label: "Level",
+                      value: (
+                        user.profile?.fitness_level || "BEGINNER"
+                      ).toUpperCase(),
                       mono: false,
                       badge: true,
                     },

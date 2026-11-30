@@ -7,7 +7,7 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
-  profile: Relation<UserProfile[]>;
+  profile: Relation<UserProfile>;
   login_logs: Relation<UserLoginLogs[]>;
   notifications: Relation<Notification[]>;
   last_login?: string;
