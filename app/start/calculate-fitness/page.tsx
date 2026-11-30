@@ -74,7 +74,7 @@ export default function CalculateFitnessPage() {
         weight: values.weight,
         bmi: bmi ?? undefined,
         workout_freq_per_week: values.workoutFreq,
-        workout_duration_per_day: values.workoutDuration,
+        workout_duration_per_day: (values.workoutDuration || 30) / 60,
         water_intake_daily: values.waterIntake,
       },
       {
