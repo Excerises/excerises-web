@@ -44,7 +44,7 @@ export default function LoginPage() {
             required
             render={({ field }) => <InputPassword {...field} />}
           />
-          <div className="flex justify-end">
+          <div className="flex justify-end hidden!">
             <Link href="/forgot-password" className="text-primary text-sm">
               Forgot password?
             </Link>
